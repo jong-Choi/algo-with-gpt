@@ -5,6 +5,8 @@
   "scripts": {
     "build": "turbo build",
     "dev": "turbo dev",
+    "test": "pnpm -r --filter web --filter api --filter @workspace/shared test:run",
+    "test:watch": "pnpm -r --filter web --filter api --filter @workspace/shared test",
     "lint": "turbo lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "dev:web": "pnpm -F web dev",
@@ -12,7 +14,11 @@
     "build:web": "pnpm -F web build",
     "build:api": "pnpm -F api build",
     "start:web": "pnpm -F web start",
-    "start:api": "pnpm -F api start"
+    "start:api": "pnpm -F api start",
+    "test:shared": "pnpm -F @workspace/shared test:run",
+    "test:watch:shared": "pnpm -F @workspace/shared test",
+    "test:web": "pnpm -F web test:run",
+    "test:api": "pnpm -F api test:run"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
