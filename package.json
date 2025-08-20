@@ -6,7 +6,13 @@
     "build": "turbo build",
     "dev": "turbo dev",
     "lint": "turbo lint",
-    "format": "prettier --write \"**/*.{ts,tsx,md}\""
+    "format": "prettier --write \"**/*.{ts,tsx,md}\"",
+    "dev:web": "pnpm -F web dev",
+    "dev:api": "pnpm -F api dev",
+    "build:web": "pnpm -F web build",
+    "build:api": "pnpm -F api build",
+    "start:web": "pnpm -F web start",
+    "start:api": "pnpm -F api start"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
