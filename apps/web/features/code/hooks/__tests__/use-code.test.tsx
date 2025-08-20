@@ -96,7 +96,7 @@ describe("useCode", () => {
       await result.current.run(input);
     });
 
-    // 하드코딩 단계: 여전히 입력값을 그대로 반환
-    expect(result.current.result).toBe(3);
+    // 실제 로직: updateCode로 n+1로 바뀌었으므로 결과는 4여야 한다
+    expect(result.current.result).toBe(4);
   });
 });

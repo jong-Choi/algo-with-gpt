@@ -37,3 +37,16 @@ export interface UseCodeReturn extends UseCodeState {
   cancel: () => void;
   updateCode: (newCode: string) => void;
 }
+
+// Worker 통신 타입 (브라우저 미리 실행용)
+export type WorkerRequest = {
+  type: "run";
+  jsCode: string;
+  input: unknown;
+  captureConsole: boolean;
+};
+
+export type WorkerResponse =
+  | { type: "result"; value: unknown; timeMs: number }
+  | { type: "error"; error: RunnerError }
+  | { type: "log"; level: "log" | "warn" | "error"; args: unknown[] };
